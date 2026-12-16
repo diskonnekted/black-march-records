@@ -123,6 +123,31 @@ Each product stores a rich, Discogs-aligned `specs` payload:
 | `videos[]` | Official YouTube previews (`url`, `title`) |
 | `media_grading` / `sleeve_grading` | Goldmine condition |
 
+## Catalog Backup
+
+The live catalog (products, categories, cover art) lives in the local SQLite
+database (`blackmarchshop`) and `public/storage/covers/`, which are gitignored
+as runtime data. To back up the inventory to git:
+
+```bash
+# 1. Export the catalog to a portable SQL snapshot (categories + products + media)
+php database/snapshot.php
+
+# 2. Commit the snapshot and cover art
+git add database/snapshot.sql public/storage/covers
+git commit -m "Snapshot catalog"
+git push
+```
+
+**Restore** the catalog on another machine:
+
+```bash
+sqlite3 blackmarchshop < database/snapshot.sql
+```
+
+`database/snapshot.sql` is regenerated from the live DB each time you run
+`php database/snapshot.php`, so it always reflects the latest inventory.
+
 ## License
 
 Proprietary — © Black March Records. All rights reserved.
