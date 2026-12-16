@@ -1,59 +1,136 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# ⚫ Black March Records
 
-## About Laravel
+**Underground Black Metal & Extreme Music Records Shop**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+A curated vinyl & CD shop for underground black metal, death metal, grindcore, and atmospheric releases — from classic Scandinavian second-wave BM to obscure Eastern-European cassettes.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Built with Laravel 12, Alpine.js & Tailwind CSS.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+</div>
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## About
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Black March Records is an online record store specializing in **underground and extreme metal**. Each release is individually catalogued with full Discogs-grade metadata — tracklisting, matrix/runout identifiers, barcodes, labels, catalog numbers, and vinyl/CD grading (Goldmine standard) — plus embedded previews so buyers know exactly what they're getting.
 
-## Laravel Sponsors
+The catalog is driven by the [Discogs API](https://www.discogs.com/developers): paste a release URL, and the shop pulls real-world release data, cover art, marketplace pricing, and official video streams.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Features
 
-### Premium Partners
+- 🖤 **Catalog / Browse** — filterable product grid with high-res 1:1 cover art (600×600)
+- 📀 **Detailed Product Pages** — full tracklist with side positions (A1/B1), format variants (2xLP, Picture Disc, Colored Vinyl), identifiers (Barcode, Matrix/Runout, SID codes)
+- 🎚️ **Grading** — Goldmine standard media & sleeve condition (Near Mint, Mint, VG+, etc.)
+- 🎵 **Media Previews** — embedded official YouTube streams, landscape 16:9
+- 📱 **Share & SEO** — WhatsApp / Telegram social sharing + Open Graph meta tags for rich link previews
+- 🛒 **Orders** — WhatsApp-based checkout with order management
+- 🎛️ **Admin Panel** — manage products, categories, orders & shop settings
+- 👑 **Featured / Hero** — curated featured releases on the homepage carousel
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Tech Stack
 
-## Contributing
+| Layer | Technology |
+|-------|------------|
+| Backend | [Laravel 12](https://laravel.com) (PHP 8.2+) |
+| Frontend | [Blade](https://laravel.com/docs/blade), [Tailwind CSS](https://tailwindcss.com), [Alpine.js](https://alpinejs.dev) |
+| Database | SQLite (production) / MySQL compatible |
+| Auth | [Laravel Breeze](https://laravel.com/docs/starter-kits) |
+| Data | [Discogs API v2](https://www.discogs.com/developers) |
+| Asset Tooling | [Vite](https://vite.dev) |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Requirements
 
-## Code of Conduct
+- PHP **8.2+** with `ext-pdo`, `ext-mbstring`, `ext-gd` (image processing)
+- [Composer](https://getcomposer.org)
+- [Node.js](https://nodejs.org) **20+** & npm (front-end build)
+- Python 3 + [Pillow](https://pillow.readthedocs.io) (cover image processing)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Installation
 
-## Security Vulnerabilities
+```bash
+# 1. Clone the repository
+git clone https://github.com/diskonnekted/black-march-records.git
+cd black-march-records
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 2. Install PHP dependencies
+composer install
+
+# 3. Configure environment
+cp .env.example .env
+php artisan key:generate
+
+# 4. (Optional) Set your Discogs API token
+#    Get one at https://www.discogs.com/settings/developers
+# DISCOGS_TOKEN=your_token_here
+
+# 5. Prepare the database
+touch database/database.sqlite
+php artisan migrate --seed
+
+# 6. Link public storage (for cover art)
+php artisan storage:link
+
+# 7. Install & build front-end assets
+npm install
+npm run build
+
+# 8. Run the dev server
+php artisan serve
+```
+
+Visit `http://127.0.0.1:8000`.
+
+> **Note:** Product cover images live under `storage/app/public/covers/` and are
+> gitignored. New covers are fetched and generated on-demand when a release is
+> imported via the Discogs workflow.
+
+## Project Structure
+
+```
+app/
+├── Http/Controllers/
+│   ├── Admin/            # Product, Category, Order, Setting management
+│   ├── HomeController    # Homepage, featured & catalog
+│   └── ProductController # Product detail, sharing & meta
+├── Models/
+│   ├── Product           # Core catalog entity (specs, media, grading)
+│   ├── Category          # Hierarchical genre/format categories
+│   ├── Order             # WhatsApp-based orders
+│   ├── ProductMedia      # Cover gallery
+│   └── Setting           # Shop configuration
+database/migrations/      # Schema (products, categories, orders, settings…)
+resources/views/
+├── frontend/             # Public storefront (home, product detail)
+├── layouts/              # Base layouts + OG/SEO meta stacks
+└── admin/                # Admin dashboard views
+```
+
+## Product Data Model
+
+Each product stores a rich, Discogs-aligned `specs` payload:
+
+| Field | Description |
+|-------|-------------|
+| `artist` / `album` | Release artist & title |
+| `format` | Array — e.g. `["Vinyl", "LP", "Album", "Limited Edition"]` |
+| `genre` / `style` | Rock + sub-genres (Black Metal, Death Metal, Grindcore…) |
+| `label` / `catalog_number` | Label & cat# (e.g. `MOON 039`) |
+| `year` / `country` | Release year & country of pressing |
+| `identifiers[]` | Barcode, Matrix/Runout, SID codes (type/value pairs) |
+| `tracklist[]` | Position (A1/B1), title, duration |
+| `videos[]` | Official YouTube previews (`url`, `title`) |
+| `media_grading` / `sleeve_grading` | Goldmine condition |
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Proprietary — © Black March Records. All rights reserved.
+
+---
+
+<div align="center">
+
+*Stay grim. Support the underground.*
+
+</div>
